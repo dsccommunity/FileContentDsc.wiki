@@ -23,8 +23,8 @@ credential object.
 
 ### Example 1
 
-Set all occrurances of the string '%appname%' to be 'Awesome App'
-in the file 'c:\inetpub\wwwroot\default.htm'.
+Set all occrurances of the string `%appname%` to be Awesome App`
+in the file `c:\inetpub\wwwroot\default.htm`.
 
 ````powershell
 Configuration Example
@@ -54,8 +54,8 @@ Configuration Example
 ### Example 2
 
 Set all occrurances of a string matching the regular expression 
-"<img src=['`"][a-zA-Z0-9.]*['`"]>" with the text '<img src="imgs/placeholder.jpg">'
-in the file 'c:\inetpub\wwwroot\default.htm'
+`<img src=['`"][a-zA-Z0-9.]*['`"]>` with the text `<img src="imgs/placeholder.jpg">`
+in the file `c:\inetpub\wwwroot\default.htm`
 
 ````powershell
 Configuration Example
@@ -84,9 +84,9 @@ Configuration Example
 
 ### Example 3
 
-Set all occrurances of the string '%secret%' to be the value in
+Set all occrurances of the string `%secret%` to be the value in
 the password set in the parameter $Secret PSCredential object
-in the file 'c:\inetpub\wwwroot\default.htm'.
+in the file `c:\inetpub\wwwroot\default.htm`.
 
 ````powershell
 Configuration Example
