@@ -109,7 +109,7 @@ Configuration Example
 
     Node $NodeName
     {
-        KeyValuePairFile SetCoreLogging
+        KeyValuePairFile SetCorePassword
         {
             Path   = 'c:\myapp\myapp.conf'
             Name   = 'Core.Password'
