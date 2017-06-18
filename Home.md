@@ -20,10 +20,11 @@ run the following command:
     Find-Module -Name FileContentDsc -Repository PSGallery | Install-Module
 
 To confirm installation, run the below command and ensure you see the FileContentDsc
-DSC resoures available:
+DSC resources available:
 
     Get-DscResource -Module FileContentDsc
 
 ## Included resources
 
 - [ReplaceText](ReplaceText)
+- [KeyValuePairFile](KeyValuePairFile)

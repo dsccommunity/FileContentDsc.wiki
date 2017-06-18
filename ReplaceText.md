@@ -12,7 +12,7 @@
 
 ## Description
 
-The resource is used to replaces strings matching a regular expression in a
+The resource is used to replace strings matching a regular expression in a
 text file.
 
 It can be used to replace strings matched with a regular expression with
@@ -42,19 +42,19 @@ Configuration Example
     {
         ReplaceText SetText
         {
-                Path     = 'c:\inetpub\wwwroot\default.htm'
-                Search   = '%appname%'
-                Type     = 'Text'
-                Text     = 'Awesome App'
+            Path   = 'c:\inetpub\wwwroot\default.htm'
+            Search = '%appname%'
+            Type   = 'Text'
+            Text   = 'Awesome App'
         }
     }
- }
+}
 ````
 
 ### Example 2
 
 Set all occrurances of a string matching the regular expression 
-`<img src=['`"][a-zA-Z0-9.]*['`"]>` with the text `<img src="imgs/placeholder.jpg">`
+`<img src=['``"][a-zA-Z0-9.]*['``"]>` with the text `<img src="imgs/placeholder.jpg">`
 in the file `c:\inetpub\wwwroot\default.htm`
 
 ````powershell
@@ -73,13 +73,13 @@ Configuration Example
     {
         ReplaceText SetTextWithRegex
         {
-                Path     = 'c:\inetpub\wwwroot\default.htm'
-                Search   = "<img src=['`"][a-zA-Z0-9.]*['`"]>"
-                Type     = 'Text'
-                Text     = '<img src="imgs/placeholder.jpg">'
+            Path   = 'c:\inetpub\wwwroot\default.htm'
+            Search = "<img src=['`"][a-zA-Z0-9.]*['`"]>"
+            Type   = 'Text'
+            Text   = '<img src="imgs/placeholder.jpg">'
         }
     }
- }
+}
 ````
 
 ### Example 3
@@ -109,13 +109,12 @@ Configuration Example
     {
         ReplaceText SetSecretText
         {
-                Path     = 'c:\inetpub\wwwroot\default.htm'
-                Search   = '%secret%'
-                Type     = 'Secret'
-                Secret   = $Secret
-
+            Path   = 'c:\inetpub\wwwroot\default.htm'
+            Search = '%secret%'
+            Type   = 'Secret'
+            Secret = $Secret
         }
     }
- }
+}
 ````
 
