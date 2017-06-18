@@ -26,5 +26,6 @@ DSC resources available:
 
 ## Included resources
 
-- [ReplaceText](ReplaceText)
+- [IniSettingsFile](IniSettingsFile)
 - [KeyValuePairFile](KeyValuePairFile)
+- [ReplaceText](ReplaceText)
