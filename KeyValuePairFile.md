@@ -30,7 +30,7 @@ The [IniSettingFile](IniSettingFile.md) resource should be used instead.
 ### Example 1
 
 Set all `Core.Logging` keys to `Information` or add it
-if it is missing in the file `c:\inetpub\wwwroot\default.htm`.
+if it is missing in the file `c:\myapp\myapp.conf`.
 
 ````powershell
 Configuration Example
@@ -59,7 +59,7 @@ Configuration Example
 
 ### Example 2
 
-Remove all `Core.Logging` keys in the file `c:\inetpub\wwwroot\default.htm`.
+Remove all `Core.Logging` keys in the file `c:\myapp\myapp.conf`.
 
 ````powershell
 Configuration Example
@@ -88,7 +88,7 @@ Configuration Example
 ### Example 3
 
 Set all `Core.Password` keys to the password provided in the $Secret
-credential object or add it if it is missing in the file `c:\inetpub\wwwroot\default.htm`.
+credential object or add it if it is missing in the file `c:\myapp\myapp.conf`.
 
 ````powershell
 Configuration Example
