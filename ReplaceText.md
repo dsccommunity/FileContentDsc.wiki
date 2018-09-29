@@ -8,7 +8,8 @@
 | **Search** | Key | String | The RegEx string to use to search the text file. ||
 | **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. |Text,  Secret|
 | **Text** | Write | String | The text to replace the text identified by the RegEx. Only used when Type is set to 'Text'. ||
-| **Secret** | write | String | The secret text to replace the text identified by the RegEx. Only used when Type is set to 'Secret'. ||
+| **Secret** | Write | PSCredential | The secret text to replace the text identified by the RegEx. Only used when Type is set to 'Secret'. ||
+| **AllowAppend** | Write | Boolean | Specifies to append text to the file being modified. Adds the ability to add a configuration entry. ||
 
 ## Description
 
@@ -23,80 +24,15 @@ credential object.
 
 ### Example 1
 
-Set all occrurances of the string `%appname%` to be Awesome App`
-in the file `c:\inetpub\wwwroot\default.htm`.
-
-````powershell
-Configuration Example
-{
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
-    Import-DSCResource -ModuleName FileContentDsc
-
-    Node $NodeName
-    {
-        ReplaceText SetText
-        {
-            Path   = 'c:\inetpub\wwwroot\default.htm'
-            Search = '%appname%'
-            Type   = 'Text'
-            Text   = 'Awesome App'
-        }
-    }
-}
-````
-
-### Example 2
-
-Set all occrurances of a string matching the regular expression 
-`<img src=['``"][a-zA-Z0-9.]*['``"]>` with the text `<img src="imgs/placeholder.jpg">`
-in the file `c:\inetpub\wwwroot\default.htm`
-
-````powershell
-Configuration Example
-{
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
-    Import-DSCResource -ModuleName FileContentDsc
-
-    Node $NodeName
-    {
-        ReplaceText SetTextWithRegex
-        {
-            Path   = 'c:\inetpub\wwwroot\default.htm'
-            Search = "<img src=['`"][a-zA-Z0-9.]*['`"]>"
-            Type   = 'Text'
-            Text   = '<img src="imgs/placeholder.jpg">'
-        }
-    }
-}
-````
-
-### Example 3
-
 Set all occrurances of the string `%secret%` to be the value in
 the password set in the parameter $Secret PSCredential object
 in the file `c:\inetpub\wwwroot\default.htm`.
 
-````powershell
-Configuration Example
+```powershell
+Configuration ReplaceText_ReplacePlainSecretText_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [ValidateNotNullorEmpty()]
         [PSCredential]
@@ -105,7 +41,7 @@ Configuration Example
 
     Import-DSCResource -ModuleName FileContentDsc
 
-    Node $NodeName
+    Node localhost
     {
         ReplaceText SetSecretText
         {
@@ -116,5 +52,51 @@ Configuration Example
         }
     }
 }
-````
+```
 
+### Example 2
+
+Set all occrurances of the string `%appname%` to be Awesome App`
+in the file `c:\inetpub\wwwroot\default.htm`.
+
+```powershell
+Configuration ReplaceText_ReplacePlainText_Config
+{
+    Import-DSCResource -ModuleName FileContentDsc
+
+    Node localhost
+    {
+        ReplaceText SetText
+        {
+            Path   = 'c:\inetpub\wwwroot\default.htm'
+            Search = '%appname%'
+            Type   = 'Text'
+            Text   = 'Awesome App'
+        }
+    }
+}
+```
+
+### Example 3
+
+Set all occrurances of a string matching the regular expression
+`<img src=['``"][a-zA-Z0-9.]*['``"]>` with the text `<img src="imgs/placeholder.jpg">`
+in the file `c:\inetpub\wwwroot\default.htm`
+
+```powershell
+Configuration ReplaceText_ReplaceRegexText_Config
+{
+    Import-DSCResource -ModuleName FileContentDsc
+
+    Node localhost
+    {
+        ReplaceText SetTextWithRegex
+        {
+            Path   = 'c:\inetpub\wwwroot\default.htm'
+            Search = "<img src=['`"][a-zA-Z0-9.]*['`"]>"
+            Type   = 'Text'
+            Text   = '<img src="imgs/placeholder.jpg">'
+        }
+    }
+}
+```

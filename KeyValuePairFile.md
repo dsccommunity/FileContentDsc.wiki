@@ -9,7 +9,7 @@
 | **Ensure** | Write | String | Specifies the if the key value pair with the specified key should exist in the file. |Present,  Absent|
 | **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. |Text,  Secret|
 | **Text** | Write | String | The text to replace the value with in the identified key. Only used when Type is set to 'Text'. ||
-| **Secret** | write | String | The secret text to replace the value with in the identified key. Only used when Type is set to 'Secret'. ||
+| **Secret** | write | PSCredential | The secret text to replace the value with in the identified key. Only used when Type is set to 'Secret'. ||
 | **IgnoreNameCase** | Write | Boolean | Ignore the case of the name of the key. Defaults to $False. ||
 | **IgnoreValueCase** | Write | Boolean | Ignore the case of any text or secret when determining if it they need to be updated. Defaults to $False. ||
 
@@ -29,22 +29,36 @@ The [IniSettingFile](IniSettingFile.md) resource should be used instead.
 
 ### Example 1
 
+Remove all `Core.Logging` keys in the file `c:\myapp\myapp.conf`.
+
+```powershell
+Configuration KeyValuePairFile_RemovePlainTextPair_Config
+{
+    Import-DSCResource -ModuleName FileContentDsc
+
+    Node localhost
+    {
+        KeyValuePairFile RemoveCoreLogging
+        {
+            Path   = 'c:\myapp\myapp.conf'
+            Name   = 'Core.Logging'
+            Ensure = 'Absent'
+        }
+    }
+}
+```
+
+### Example 2
+
 Set all `Core.Logging` keys to `Information` or add it
 if it is missing in the file `c:\myapp\myapp.conf`.
 
-````powershell
-Configuration Example
+```powershell
+Configuration KeyValuePairFile_SetPlainTextPair_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName FileContentDsc
 
-    Node $NodeName
+    Node localhost
     {
         KeyValuePairFile SetCoreLogging
         {
@@ -55,50 +69,18 @@ Configuration Example
         }
     }
 }
-````
-
-### Example 2
-
-Remove all `Core.Logging` keys in the file `c:\myapp\myapp.conf`.
-
-````powershell
-Configuration Example
-{
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
-    Import-DSCResource -ModuleName FileContentDsc
-
-    Node $NodeName
-    {
-        KeyValuePairFile RemoveCoreLogging
-        {
-            Path   = 'c:\myapp\myapp.conf'
-            Name   = 'Core.Logging'
-            Ensure = 'Absent'
-        }
-    }
-}
-````
+```
 
 ### Example 3
 
 Set all `Core.Password` keys to the password provided in the $Secret
 credential object or add it if it is missing in the file `c:\myapp\myapp.conf`.
 
-````powershell
-Configuration Example
+```powershell
+Configuration KeyValuePairFile_SetSecretTextPair_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [ValidateNotNullorEmpty()]
         [PSCredential]
@@ -107,7 +89,7 @@ Configuration Example
 
     Import-DSCResource -ModuleName FileContentDsc
 
-    Node $NodeName
+    Node localhost
     {
         KeyValuePairFile SetCorePassword
         {
@@ -119,5 +101,4 @@ Configuration Example
         }
     }
 }
-````
-
+```

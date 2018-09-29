@@ -9,7 +9,7 @@
 | **Key** | Key | String | The name of the key to add or set in the section. ||
 | **Type** | Write | String | Specifies the value type that contains the value to set the entry to. Defaults to 'Text'. |Text,  Secret|
 | **Text** | Write | String | The text to set the entry value to. Only used when Type is set to 'Text'. ||
-| **Secret** | write | String | The secret text to set the entry value to. Only used when Type is set to 'Secret'. ||
+| **Secret** | write | PSCredential | The secret text to set the entry value to. Only used when Type is set to 'Secret'. ||
 
 ## Description
 
@@ -23,19 +23,12 @@ settings files.
 Set the `Level` entry in the [Logging] section to `Information`
 in the file `c:\myapp\myapp.ini`.
 
-````powershell
-Configuration Example
+```powershell
+Configuration IniSettingsFile_SetPlainTextEntry_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DSCResource -ModuleName FileContentDsc
 
-    Node $NodeName
+    Node localhost
     {
         IniSettingsFile SetLogging
         {
@@ -46,22 +39,18 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 Set the `ConnectionString` entry in the [Database] section to the password
 provided in the $Secret credential object in the file `c:\myapp\myapp.ini`.
 
-````powershell
-Configuration Example
+```powershell
+Configuration IniSettingsFile_SetSecretTextEntry_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter()]
         [ValidateNotNullorEmpty()]
         [PSCredential]
@@ -70,7 +59,7 @@ Configuration Example
 
     Import-DSCResource -ModuleName FileContentDsc
 
-    Node $NodeName
+    Node localhost
     {
         IniSettingsFile SetConnectionString
         {
@@ -82,5 +71,4 @@ Configuration Example
         }
     }
 }
-````
-
+```
