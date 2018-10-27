@@ -12,6 +12,7 @@
 | **Secret** | write | PSCredential | The secret text to replace the value with in the identified key. Only used when Type is set to 'Secret'. ||
 | **IgnoreNameCase** | Write | Boolean | Ignore the case of the name of the key. Defaults to $False. ||
 | **IgnoreValueCase** | Write | Boolean | Ignore the case of any text or secret when determining if it they need to be updated. Defaults to $False. ||
+| **Encoding** | Write | String | Specifies the file encoding. Defaults to ASCII |ASCII,  BigEndianUnicode,  BigEndianUTF32,  UTF8,  UTF32|
 
 ## Description
 
@@ -51,7 +52,7 @@ Configuration KeyValuePairFile_RemovePlainTextPair_Config
 ### Example 2
 
 Set all `Core.Logging` keys to `Information` or add it
-if it is missing in the file `c:\myapp\myapp.conf`.
+If it is missing in the file `c:\myapp\myapp.conf`.
 
 ```powershell
 Configuration KeyValuePairFile_SetPlainTextPair_Config
