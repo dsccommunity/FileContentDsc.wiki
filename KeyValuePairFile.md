@@ -1,18 +1,18 @@
-﻿# KeyValuePairFile
+# KeyValuePairFile
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Path** | Key | String | The path to the key value pair text file. ||
-| **Name** | Key | String | The name of the key. ||
-| **Ensure** | Write | String | Specifies the if the key value pair with the specified key should exist in the file. |Present,  Absent|
-| **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. |Text,  Secret|
-| **Text** | Write | String | The text to replace the value with in the identified key. Only used when Type is set to 'Text'. ||
-| **Secret** | write | PSCredential | The secret text to replace the value with in the identified key. Only used when Type is set to 'Secret'. ||
-| **IgnoreNameCase** | Write | Boolean | Ignore the case of the name of the key. Defaults to $False. ||
-| **IgnoreValueCase** | Write | Boolean | Ignore the case of any text or secret when determining if it they need to be updated. Defaults to $False. ||
-| **Encoding** | Write | String | Specifies the file encoding. Defaults to ASCII |ASCII,  BigEndianUnicode,  BigEndianUTF32,  UTF8,  UTF32|
+| **Path** | Key | String | The path to the key value pair text file. | |
+| **Name** | Key | String | The name of the key. | |
+| **Ensure** | Write | String | Specifies the if the key value pair with the specified key should exist in the file. | Present, Absent |
+| **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. | Text, Secret |
+| **Text** | Write | String | The text to replace the value with in the identified key. Only used when Type is set to 'Text'. | |
+| **Secret** | Write | PSCredential | The secret text to replace the value with in the identified key. Only used when Type is set to 'Secret'. | |
+| **IgnoreNameCase** | Write | Boolean | Ignore the case of the name of the key. Defaults to $False. | |
+| **IgnoreValueCase** | Write | Boolean | Ignore the case of any text or secret when determining if it they need to be updated. Defaults to $False. | |
+| **Encoding** | Write | String | Specifies the file encoding. Defaults to ASCII | ASCII, BigEndianUnicode, BigEndianUTF32, UTF8, UTF32 |
 
 ## Description
 
@@ -52,7 +52,7 @@ Configuration KeyValuePairFile_RemovePlainTextPair_Config
 ### Example 2
 
 Set all `Core.Logging` keys to `Information` or add it
-If it is missing in the file `c:\myapp\myapp.conf`.
+if it is missing in the file `c:\myapp\myapp.conf`.
 
 ```powershell
 Configuration KeyValuePairFile_SetPlainTextPair_Config
@@ -103,3 +103,4 @@ Configuration KeyValuePairFile_SetSecretTextPair_Config
     }
 }
 ```
+

@@ -1,15 +1,15 @@
-﻿# IniSettingsFile
+# IniSettingsFile
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Path** | Key | String | The path to the INI settings file to set the entry in. ||
-| **Section** | Key | String | The section to add or set the entry in. ||
-| **Key** | Key | String | The name of the key to add or set in the section. ||
-| **Type** | Write | String | Specifies the value type that contains the value to set the entry to. Defaults to 'Text'. |Text,  Secret|
-| **Text** | Write | String | The text to set the entry value to. Only used when Type is set to 'Text'. ||
-| **Secret** | write | PSCredential | The secret text to set the entry value to. Only used when Type is set to 'Secret'. ||
+| **Path** | Key | String | The path to the INI settings file to set the entry in. | |
+| **Section** | Key | String | The section to add or set the entry in. | |
+| **Key** | Key | String | The name of the key to add or set in the section. | |
+| **Type** | Write | String | Specifies the value type that contains the value to set the entry to. Defaults to 'Text'. | Text, Secret |
+| **Text** | Write | String | The text to set the entry value to. Only used when Type is set to 'Text'. | |
+| **Secret** | Write | PSCredential | The secret text to set the entry value to. Only used when Type is set to 'Secret'. | |
 
 ## Description
 
@@ -72,3 +72,4 @@ Configuration IniSettingsFile_SetSecretTextEntry_Config
     }
 }
 ```
+

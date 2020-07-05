@@ -1,7 +1,7 @@
-### FileContentDsc Module
-
+# FileContentDsc Module
+ 
 - [Home](Home)
-- [Setting up Gulp for tests](Running-Gulp-based-tests)
 - [IniSettingsFile](IniSettingsFile)
 - [KeyValuePairFile](KeyValuePairFile)
 - [ReplaceText](ReplaceText)
+- [Running-Gulp-based-tests](Running-Gulp-based-tests)

@@ -1,12 +1,15 @@
 # Welcome to the FileContentDsc wiki
 
+<sup>*FileContentDsc v2.0.0-preview0002*</sup>
+
 Here you will find all the information you need to make use of the FileContentDsc
 DSC resources, including details of the resources that are available, current
 capabilities and known issues, and information to help plan a DSC based
 implementation of FileContentDsc.
 
 Please leave comments, feature requests, and bug reports in then
-[issues section](../issues) for this module.
+[issues section](https://github.com/dsccommunity/FileContentDsc/issues) for this
+module.
 
 ## Getting started
 
@@ -28,8 +31,6 @@ DSC resources available:
 Get-DscResource -Module FileContentDsc
 ```
 
-## Included resources
+## Change Log
 
-- [IniSettingsFile](IniSettingsFile)
-- [KeyValuePairFile](KeyValuePairFile)
-- [ReplaceText](ReplaceText)
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/FileContentDsc/blob/master/CHANGELOG.md).
