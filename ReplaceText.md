@@ -6,11 +6,11 @@
 | --- | --- | --- | --- | --- |
 | **Path** | Key | String | The path to the text file to replace the string in. | |
 | **Search** | Key | String | The RegEx string to use to search the text file. | |
-| **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. | Text, Secret |
+| **Type** | Write | String | Specifies the value type to use as the replacement string. Defaults to 'Text'. | `Text`, `Secret` |
 | **Text** | Write | String | The text to replace the text identified by the RegEx. Only used when Type is set to 'Text'. | |
 | **Secret** | Write | PSCredential | The secret text to replace the text identified by the RegEx. Only used when Type is set to 'Secret'. | |
 | **AllowAppend** | Write | Boolean | Specifies to append text to the file being modified. Adds the ability to add a configuration entry. | |
-| **Encoding** | Write | String | Specifies the file encoding. Defaults to ASCII | ASCII, BigEndianUnicode, BigEndianUTF32, UTF8, UTF32 |
+| **Encoding** | Write | String | Specifies the file encoding. Defaults to ASCII | `ASCII`, `BigEndianUnicode`, `BigEndianUTF32`, `UTF8`, `UTF32` |
 
 ## Description
 

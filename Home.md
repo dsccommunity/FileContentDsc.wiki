@@ -1,6 +1,6 @@
 # Welcome to the FileContentDsc wiki
 
-<sup>*FileContentDsc v2.0.0-preview0003*</sup>
+<sup>*FileContentDsc v2.0.0-preview0005*</sup>
 
 Here you will find all the information you need to make use of the FileContentDsc
 DSC resources, including details of the resources that are available, current

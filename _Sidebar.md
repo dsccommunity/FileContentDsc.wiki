@@ -1,7 +1,7 @@
-# FileContentDsc Module
- 
-- [Home](Home)
+﻿[Home](Home)
+
+### General
+
 - [IniSettingsFile](IniSettingsFile)
 - [KeyValuePairFile](KeyValuePairFile)
 - [ReplaceText](ReplaceText)
-- [Running-Gulp-based-tests](Running-Gulp-based-tests)
